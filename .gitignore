@@ -1,0 +1,28 @@
+# Secrets / personal details - never commit
+telegram_config.json
+apptools/contact.json
+*.pat
+.env
+
+# Local state / generated output
+seen_jobs.json
+latest_digest.html
+today_jobs.html
+*.log
+
+# Scraped + scored data
+raw/
+scored/
+
+# Application packs (CVs, cover letters, personal data)
+applications/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+package-lock.json

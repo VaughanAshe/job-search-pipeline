@@ -1,0 +1,6 @@
+# Scraper uses Playwright (headless browser). After install, also run:
+#   python -m playwright install chromium
+playwright>=1.40
+
+# Everything else in the pipeline uses the Python standard library.
+# The CV/cover-letter renderer (apptools/) is Node and uses "docx" (see apptools/package.json).
