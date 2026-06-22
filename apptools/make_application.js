@@ -146,8 +146,18 @@ function jobNote(j) {
   if (!fs.existsSync(notePath)) safeWrite(notePath, jobNote(spec.job));
   else console.log("  kept existing job-description.txt");
 
-  safeWrite(path.join(outDir, spec.cv_filename + ".docx"), await Packer.toBuffer(buildCV(spec.cv)));
-  safeWrite(path.join(outDir, spec.letter_filename + ".docx"), await Packer.toBuffer(buildLetter(spec.letter, spec.cv.title_line)));
+  // Strip characters that are illegal in Windows filenames (\ / : * ? " < > |)
+  // plus control chars, so role titles like "IT Director (m/f)" or "CTO | ..."
+  // don't break the path. Collapse the resulting gaps and trim stray separators.
+  const safeName = (name) => (name || "")
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^[_\s.]+|[_\s.]+$/g, "");
+  const cvName = safeName(spec.cv_filename) || "CV";
+  const letterName = safeName(spec.letter_filename) || "Cover_Letter";
+
+  safeWrite(path.join(outDir, cvName + ".docx"), await Packer.toBuffer(buildCV(spec.cv)));
+  safeWrite(path.join(outDir, letterName + ".docx"), await Packer.toBuffer(buildLetter(spec.letter, spec.cv.title_line)));
 
   // Short pitch for application forms with a "why you" box (max 400 chars).
   // Plain text, no header, so it pastes straight into the form.

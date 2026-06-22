@@ -67,6 +67,12 @@ def main():
     uk = job_scorer.sort_by_salary(fresh([j for j in pool if is_uk_ok(j)]))[:10]
     eu = job_scorer.sort_by_salary(fresh([j for j in pool if not is_uk(j)]))[:10]
 
+    # Today's date stamp drives a permanent, dated archive copy of this listing
+    # page, so each day's listings are never lost when today_jobs.html is
+    # overwritten on the next run.
+    date_stamp = datetime.now().strftime("%Y%m%d")
+    day_dir = os.path.join(ROOT, "applications", date_stamp)
+
     today = datetime.now().strftime("%a %d %b %Y")
     parts = [f"<h1>Jobs to apply &mdash; {today}</h1>",
              "<p>Click a title to open the posting in a new tab, then apply. "
@@ -87,6 +93,14 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(doc)
     print(f"wrote {OUT}  |  UK: {len(uk)}  EU: {len(eu)}")
+
+    # Also keep a permanent, dated copy of today's listings so the daily view is
+    # never lost when today_jobs.html is overwritten on the next run.
+    os.makedirs(day_dir, exist_ok=True)
+    archive = os.path.join(day_dir, f"jobs_{date_stamp}.html")
+    with open(archive, "w", encoding="utf-8") as f:
+        f.write(doc)
+    print(f"archived {archive}")
 
 
 if __name__ == "__main__":
