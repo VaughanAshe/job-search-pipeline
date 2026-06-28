@@ -80,9 +80,31 @@ node apptools/make_application.js "applications/<role>/spec.json"
 powershell apptools/to_pdf.ps1 "applications/<role>"
 ```
 
+## For advisors, coaches, and fellow job seekers
+
+This pipeline was built by Vaughan Ashe during his own executive job search and is shared freely under the [MIT License](LICENSE). No cost, no upsell, no data harvesting.
+
+**Not technical?** Read the [Playbook](PLAYBOOK.md) first. It explains the methodology in plain English without any code or setup steps.
+
+**How to use it:**
+
+- **Understand the methodology** and apply the discover-score-enrich-review-apply discipline to your own search, even manually.
+- **Set up the pipeline** if you're comfortable with Python and command-line tools. Follow the Setup section above.
+- **Adapt it** to your own sector, role type, or geography. All targeting logic is in `job_scorer.py` and fully configurable.
+- **Share it** with clients, colleagues, or anyone in a structured job search.
+
+**What it costs:** nothing. The pipeline runs on your own machine using your own accounts (Telegram is free).
+
+**Have questions or want to improve it?** Open an issue or submit a pull request. All contributions welcome.
+
 ## Personal details
 
 No personal data is committed. The renderer loads contact details (name, phone,
 email, LinkedIn) from `apptools/contact.json`, which is gitignored; copy
 `apptools/contact.example.json` to create it. Targeting logic (salary floor,
 exclusions, location rules) lives in `job_scorer.py` and is fully configurable.
+
+## License
+
+[MIT License](LICENSE) - free to use, modify, and distribute. No attribution
+required, though appreciated.
